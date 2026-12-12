@@ -1,10 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { projectFilters, projects, site } from '../data/site';
 import { ProjectArt } from '../scenes/MiscScenes';
 import { Icon } from './Icons';
 
 export default function Work() {
   const [filter, setFilter] = useState('All');
+  const [nameIdx, setNameIdx] = useState(0);
+  const [fade, setFade] = useState(true);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setFade(false);
+      setTimeout(() => {
+        setNameIdx((i) => (i + 1) % projects.length);
+        setFade(true);
+      }, 300);
+    }, 2600);
+    return () => clearInterval(t);
+  }, []);
   const visible = filter === 'All' ? projects : projects.filter((p) => p.categories.includes(filter));
 
   return (
@@ -13,7 +26,12 @@ export default function Work() {
         <header className="work__head reveal">
           <div className="section-head" style={{ marginBottom: 0 }}>
             <p className="eyebrow">Portfolio</p>
-            <h2 id="work-title" className="h2">Selected Work</h2>
+            <h2 id="work-title" className="h2">A Few Demos</h2>
+            <p className="work__rotating" aria-hidden="true">
+              <span className={`hero__rotating-inner ${fade ? 'is-visible' : ''}`}>
+                {projects[nameIdx].title.split(' \u2013 ')[0]}
+              </span>
+            </p>
           </div>
           <div className="filters" role="group" aria-label="Filter projects by category">
             {projectFilters.map((f) => (
