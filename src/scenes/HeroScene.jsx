@@ -40,20 +40,21 @@ export default function HeroScene() {
         </g>
       </g>
 
-      {/* satellite */}
+      {/* cloud with graduation cap + code badge */}
       <g className="anim-bob-slow" style={{ transformOrigin: '120px 130px' }}>
-        <g transform="translate(120 130) rotate(-18)">
-          <rect x="-46" y="-9" width="30" height="18" rx="3" fill="#4CC9F0" />
-          <rect x="16" y="-9" width="30" height="18" rx="3" fill="#4CC9F0" />
-          <rect x="-44" y="-9" width="2" height="18" fill="#2A8DB5" />
-          <rect x="-32" y="-9" width="2" height="18" fill="#2A8DB5" />
-          <rect x="28" y="-9" width="2" height="18" fill="#2A8DB5" />
-          <rect x="38" y="-9" width="2" height="18" fill="#2A8DB5" />
-          <rect x="-16" y="-2" width="32" height="4" fill="#A9ADC6" />
-          <rect x="-12" y="-14" width="24" height="28" rx="8" fill="#E9E6F5" />
-          <rect x="-12" y="2" width="24" height="12" rx="6" fill="#C5C1DE" />
-          <circle cx="0" cy="-4" r="5" fill="#2EC4B6" />
-          <circle cx="0" cy="-4" r="2" fill="#B5FFF7" className="anim-blink" />
+        <g transform="translate(120 140)">
+          <ellipse cx="0" cy="14" rx="58" ry="16" fill="#C5C1DE" />
+          <circle cx="-28" cy="4" r="20" fill="#F4F1EA" />
+          <circle cx="4" cy="-8" r="28" fill="#F4F1EA" />
+          <circle cx="32" cy="4" r="19" fill="#F4F1EA" />
+          <rect x="-50" y="4" width="100" height="20" rx="10" fill="#F4F1EA" />
+          <g transform="translate(0 -34)">
+            <path d="M-26 0 l26 -12 l26 12 l-26 12z" fill="#1B1F4B" />
+            <path d="M-14 6 v10 q14 8 28 0 v-10 l-14 6z" fill="#2A3170" />
+            <line x1="26" y1="0" x2="26" y2="14" stroke="#FFC93C" strokeWidth="2" />
+            <circle cx="26" cy="16" r="3" fill="#FFC93C" className="anim-blink" />
+          </g>
+          <text x="0" y="12" textAnchor="middle" fill="#5B4FD6" style={{ font: '900 22px "JetBrains Mono", monospace' }}>&lt;/&gt;</text>
         </g>
       </g>
 

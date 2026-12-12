@@ -15,181 +15,135 @@ const projectTheme = {
   accommodation: { planet: '#3DDC97', planetShade: '#14613A', glow: '#3DDC97' },
 };
 
-function ScreenArt({ art }) {
-  // mini UI shown in the module window (window: x 118..222, y 70..136)
+function Cloud({ x, y, s = 1, fill = '#E9E6F5', shade = '#C5C1DE' }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx="0" cy="12" rx="46" ry="14" fill={shade} />
+      <circle cx="-22" cy="4" r="16" fill={fill} />
+      <circle cx="4" cy="-6" r="22" fill={fill} />
+      <circle cx="26" cy="4" r="15" fill={fill} />
+      <rect x="-40" y="4" width="80" height="16" rx="8" fill={fill} />
+    </g>
+  );
+}
+
+function ProjectIcon({ art, color }) {
   switch (art) {
-    case 'portal':
+    case 'agentops':
       return (
         <g>
-          {[0, 1, 2].map((c) => (
-            <g key={c}>
-              <rect x={124 + c * 33} y="76" width="29" height="54" rx="4" fill="#2A3170" />
-              {[0, 1, 2].slice(0, 3 - c).map((r) => (
-                <rect key={r} x={127 + c * 33} y={82 + r * 15} width="23" height="11" rx="3" fill={c === 2 ? '#3DDC97' : '#E8467C'} opacity={c === 2 ? 1 : 0.85 - r * 0.2} />
-              ))}
+          <Cloud x={170} y={150} s={1.5} />
+          <circle cx="170" cy="92" r="46" fill="none" stroke={color} strokeWidth="2" className="anim-pulse" style={{ transformOrigin: '170px 92px', transformBox: 'view-box' }} />
+          <g className="anim-bob">
+            <rect x="166" y="38" width="8" height="16" rx="2" fill="#A9ADC6" />
+            <circle cx="170" cy="34" r="6" fill={color} className="anim-blink" />
+            <rect x="130" y="54" width="80" height="62" rx="20" fill="#E9E6F5" />
+            <rect x="170" y="54" width="40" height="62" rx="20" fill="#C5C1DE" />
+            <rect x="140" y="68" width="60" height="30" rx="12" fill="#1B1F4B" />
+            <circle cx="158" cy="83" r="6" fill="#4CC9F0" className="anim-blink" />
+            <circle cx="182" cy="83" r="6" fill="#4CC9F0" className="anim-blink" style={{ animationDelay: '0.4s' }} />
+            <rect x="124" y="76" width="8" height="18" rx="4" fill="#A9ADC6" />
+            <rect x="208" y="76" width="8" height="18" rx="4" fill="#A9ADC6" />
+            <path d="M156 106 h28" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          </g>
+        </g>
+      );
+    case 'kgrag': {
+      const nodes = [[170, 62, '#FFC93C'], [222, 92, '#4CC9F0'], [204, 142, '#E8467C'], [136, 142, '#3DDC97'], [118, 92, '#FF7A3D']];
+      return (
+        <g>
+          <Cloud x={170} y={158} s={1.4} />
+          <g className="anim-bob">
+            {nodes.map(([x, y], i) => <line key={i} x1="170" y1="105" x2={x} y2={y} stroke="#9C93FF" strokeWidth="2" strokeDasharray="4 3" />)}
+            {nodes.map(([x, y, f], i) => (
+              <circle key={i} cx={x} cy={y} r="9" fill={f} className="anim-twinkle" style={{ animationDelay: `${i * 0.5}s` }} />
+            ))}
+            <circle cx="170" cy="105" r="18" fill="#9C93FF" />
+            <circle cx="165" cy="100" r="6" fill="#fff" opacity="0.5" />
+            <rect x="98" y="44" width="26" height="32" rx="3" fill="#2A3170" stroke="#4CC9F0" />
+            <rect x="103" y="52" width="16" height="3" rx="1.5" fill="#4CC9F0" />
+            <rect x="103" y="59" width="12" height="3" rx="1.5" fill="#A9ADC6" />
+          </g>
+        </g>
+      );
+    }
+    case 'riskmonitor':
+      return (
+        <g>
+          <g className="anim-bob-slow">
+            <circle cx="170" cy="105" r="62" fill="#12284B" stroke={color} strokeWidth="2" />
+            <circle cx="170" cy="105" r="42" fill="none" stroke={color} strokeWidth="1.5" opacity="0.5" />
+            <circle cx="170" cy="105" r="22" fill="none" stroke={color} strokeWidth="1.5" opacity="0.5" />
+            <path d="M108 105h124M170 43v124" stroke={color} strokeWidth="1" opacity="0.35" />
+            <g className="anim-spin" style={{ animationDuration: '5s' }}>
+              <circle cx="170" cy="105" r="62" fill="none" />
+              <path d="M170 105 L170 43 A62 62 0 0 1 214 61 Z" fill={color} opacity="0.35" />
+              <line x1="170" y1="105" x2="170" y2="43" stroke={color} strokeWidth="3" strokeLinecap="round" />
             </g>
-          ))}
+            <circle cx="198" cy="82" r="5" fill="#FFC93C" className="anim-blink" />
+            <circle cx="148" cy="128" r="4" fill="#3DDC97" className="anim-blink" style={{ animationDelay: '1s' }} />
+          </g>
+          <Cloud x={262} y={168} s={0.7} />
+          <Cloud x={78} y={52} s={0.6} />
+        </g>
+      );
+    case 'fintrack':
+      return (
+        <g>
+          <Cloud x={170} y={160} s={1.5} />
+          <g className="anim-bob">
+            {[[120, 120, 26], [146, 100, 46], [172, 84, 62], [198, 70, 76]].map(([x, y, h], i) => (
+              <rect key={i} x={x} y={y + 20 - 20} width="20" height={h} rx="5" fill={['#3DDC97', '#FFC93C', '#3DDC97', '#4CC9F0'][i]} transform={`translate(0 ${130 - y - h + 0})`} />
+            ))}
+            <g className="anim-spin" style={{ animationDuration: '8s' }}>
+              <circle cx="232" cy="64" r="22" fill="#FFC93C" />
+              <circle cx="232" cy="64" r="15" fill="#E8A21F" />
+            </g>
+            <text x="232" y="70" textAnchor="middle" fill="#FFF0B8" style={{ font: '900 17px Nunito, sans-serif' }}>€</text>
+          </g>
+        </g>
+      );
+    case 'accommodation':
+      return (
+        <g>
+          <Cloud x={170} y={150} s={1.9} />
+          <g className="anim-bob">
+            <rect x="130" y="82" width="80" height="52" rx="6" fill="#F4F1EA" />
+            <rect x="170" y="82" width="40" height="52" rx="6" fill="#DAD6EA" />
+            <path d="M120 86 L170 46 L220 86 Z" fill="#E9A23B" />
+            <path d="M170 46 L220 86 L170 86 Z" fill="#C7851F" />
+            <rect x="140" y="96" width="18" height="18" rx="3" fill="#FFC93C" />
+            <rect x="176" y="100" width="18" height="34" rx="6" fill="#E8467C" />
+          </g>
+          <g className="anim-bob-slow">
+            <path d="M246 62 c0 -20 32 -20 32 0 c0 14 -16 28 -16 28 s-16 -14 -16 -28z" fill={color} />
+            <circle cx="262" cy="62" r="6" fill="#0B1026" />
+          </g>
         </g>
       );
     case 'inventory':
       return (
         <g>
-          <rect x="130" y="104" width="26" height="24" rx="3" fill="#C98B4A" />
-          <rect x="158" y="104" width="26" height="24" rx="3" fill="#B67A3C" />
-          <rect x="144" y="80" width="26" height="24" rx="3" fill="#D9A15F" />
-          <rect x="140" y="112" width="6" height="8" fill="#F4F1EA" opacity="0.7" />
-          <rect x="190" y="84" width="24" height="5" rx="2.5" fill="#2EC4B6" />
-          <rect x="190" y="94" width="16" height="5" rx="2.5" fill="#FFC93C" />
-          <rect x="190" y="104" width="20" height="5" rx="2.5" fill="#E8467C" />
-          <rect x="190" y="114" width="12" height="5" rx="2.5" fill="#2EC4B6" />
+          <Cloud x={170} y={160} s={1.6} />
+          <g className="anim-bob">
+            <rect x="116" y="100" width="48" height="40" rx="4" fill="#C98B4A" />
+            <rect x="170" y="100" width="48" height="40" rx="4" fill="#B67A3C" />
+            <rect x="143" y="58" width="48" height="40" rx="4" fill="#D9A15F" />
+            <rect x="158" y="68" width="18" height="6" rx="2" fill="#F4F1EA" opacity="0.8" />
+            <circle cx="224" cy="62" r="18" fill={color} />
+            <path d="M215 62 l7 7 l12 -14" fill="none" stroke="#0B1026" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
         </g>
       );
-    case 'tickets':
-      return (
-        <g>
-          {[0, 1, 2].map((i) => (
-            <g key={i} transform={`translate(0 ${i * 18})`}>
-              <path d="M128 78 h68 a4 4 0 0 0 0 8 a4 4 0 0 0 0 4 v0 h-68 a4 4 0 0 0 0 -12z" fill={['#FFC93C', '#F4F1EA', '#F4F1EA'][i]} />
-              <rect x="136" y="82" width="34" height="4" rx="2" fill="#1B1F4B" opacity="0.5" />
-              <circle cx="210" cy="84" r="5" fill={['#E8467C', '#FFC93C', '#3DDC97'][i]} />
-            </g>
-          ))}
-        </g>
-      );
-    case 'ledger':
-      return (
-        <g>
-          <text x="126" y="88" fill="#3DDC97" style={{ font: '700 9px "JetBrains Mono", monospace' }}>POST /payments</text>
-          <rect x="126" y="96" width="60" height="4" rx="2" fill="#4CC9F0" />
-          <rect x="126" y="106" width="44" height="4" rx="2" fill="#FFC93C" />
-          <rect x="126" y="116" width="52" height="4" rx="2" fill="#E8467C" />
-          <circle cx="204" cy="112" r="13" fill="#FFC93C" />
-          <circle cx="204" cy="112" r="9" fill="#E8A21F" />
-          <text x="204" y="116" textAnchor="middle" fill="#FFF0B8" style={{ font: '900 11px Nunito, sans-serif' }}>€</text>
-        </g>
-      );
-    case 'billing':
-      return (
-        <g>
-          <rect x="140" y="74" width="50" height="60" rx="4" fill="#F4F1EA" />
-          <rect x="146" y="82" width="24" height="5" rx="2.5" fill="#1B1F4B" />
-          <rect x="146" y="94" width="38" height="3" rx="1.5" fill="#A9ADC6" />
-          <rect x="146" y="101" width="30" height="3" rx="1.5" fill="#A9ADC6" />
-          <rect x="146" y="108" width="34" height="3" rx="1.5" fill="#A9ADC6" />
-          <rect x="164" y="118" width="20" height="7" rx="3.5" fill="#3DDC97" />
-          <circle cx="204" cy="86" r="10" fill="#FF7A3D" />
-          <path d="M199 86 l4 4 l7 -8" fill="none" stroke="#0B1026" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      );
-
-    /* AgentOps: AI incident response — alert wave + agent nodes */
-    case 'agentops':
-      return (
-        <g>
-          {/* alert pulse rings */}
-          <circle cx="170" cy="103" r="28" fill="none" stroke="#FF7A3D" strokeWidth="1.5" opacity="0.4" />
-          <circle cx="170" cy="103" r="18" fill="none" stroke="#FF7A3D" strokeWidth="2" opacity="0.65" />
-          <circle cx="170" cy="103" r="9" fill="#FF7A3D" />
-          {/* agent nodes */}
-          {[[130,80],[210,80],[130,126],[210,126]].map(([x,y],i) => (
-            <g key={i}>
-              <circle cx={x} cy={y} r="7" fill="#1B1F4B" stroke="#9C93FF" strokeWidth="1.5" />
-              <circle cx={x} cy={y} r="2.5" fill="#9C93FF" />
-              <line x1={x > 170 ? x-7 : x+7} y1={y} x2={x > 170 ? 179 : 161} y2={y > 103 ? 112 : 94} stroke="#FF7A3D" strokeWidth="1" strokeDasharray="3 2" opacity="0.7" />
-            </g>
-          ))}
-          {/* status badge */}
-          <rect x="186" y="72" width="28" height="10" rx="5" fill="#3DDC97" />
-          <text x="200" y="80" textAnchor="middle" fill="#0B1026" style={{ font: '700 6px Nunito, sans-serif' }}>ACTIVE</text>
-        </g>
-      );
-
-    /* MP-KG-RAG: knowledge graph nodes */
-    case 'kgrag':
-      return (
-        <g>
-          {/* graph edges */}
-          {[[150,80,170,103],[170,103,195,85],[170,103,155,126],[170,103,195,120],[195,85,210,105],[195,120,210,105]].map(([x1,y1,x2,y2],i) => (
-            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#9C93FF" strokeWidth="1.5" strokeDasharray="4 2" opacity="0.7" />
-          ))}
-          {/* nodes */}
-          {[[150,80,6,'#FFC93C'],[170,103,8,'#9C93FF'],[195,85,6,'#4CC9F0'],[155,126,6,'#E8467C'],[195,120,6,'#3DDC97'],[210,105,5,'#FF7A3D']].map(([cx,cy,r,fill],i) => (
-            <circle key={i} cx={cx} cy={cy} r={r} fill={fill} opacity="0.9" />
-          ))}
-          {/* doc stack */}
-          <rect x="118" y="88" width="22" height="28" rx="3" fill="#2A3170" stroke="#4CC9F0" strokeWidth="1" />
-          <rect x="121" y="93" width="16" height="3" rx="1.5" fill="#4CC9F0" opacity="0.8" />
-          <rect x="121" y="100" width="12" height="3" rx="1.5" fill="#A9ADC6" opacity="0.6" />
-          <rect x="121" y="107" width="14" height="3" rx="1.5" fill="#A9ADC6" opacity="0.6" />
-        </g>
-      );
-
-    /* RiskMonitor: waveform + alert bar */
-    case 'riskmonitor':
-      return (
-        <g>
-          {/* waveform */}
-          <polyline points="118,105 130,105 136,88 142,122 148,95 154,112 160,100 166,100 172,78 178,122 184,98 190,110 196,103 202,103 208,95 214,105 220,105" fill="none" stroke="#E8467C" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-          {/* anomaly spike highlight */}
-          <rect x="168" y="74" width="14" height="52" rx="3" fill="#E8467C" opacity="0.12" />
-          <line x1="175" y1="72" x2="175" y2="128" stroke="#E8467C" strokeWidth="1.5" strokeDasharray="3 2" opacity="0.5" />
-          {/* alert badge */}
-          <rect x="162" y="62" width="30" height="12" rx="6" fill="#E8467C" />
-          <text x="177" y="71" textAnchor="middle" fill="#fff" style={{ font: '700 6.5px Nunito, sans-serif' }}>ALERT</text>
-          {/* score bar */}
-          <rect x="118" y="130" width="104" height="6" rx="3" fill="#2A3170" />
-          <rect x="118" y="130" width="78" height="6" rx="3" fill="#E8467C" />
-        </g>
-      );
-
-    /* FinTrack: bar chart + balance */
-    case 'fintrack':
-      return (
-        <g>
-          {/* bar chart */}
-          {[[126,114,8,22,'#3DDC97'],[140,100,8,36,'#FFC93C'],[154,88,8,48,'#3DDC97'],[168,106,8,30,'#E8467C'],[182,92,8,44,'#3DDC97'],[196,96,8,40,'#FFC93C']].map(([x,y,w,h,fill],i) => (
-            <rect key={i} x={x} y={y} width={w} height={h} rx="3" fill={fill} opacity="0.9" />
-          ))}
-          {/* balance card */}
-          <rect x="118" y="68" width="58" height="26" rx="4" fill="#1B1F4B" stroke="#FFC93C" strokeWidth="1" />
-          <text x="127" y="78" fill="#A9ADC6" style={{ font: '500 5.5px Nunito, sans-serif' }}>BALANCE</text>
-          <text x="127" y="88" fill="#FFC93C" style={{ font: '700 9px Nunito, sans-serif' }}>&euro;4,820</text>
-          {/* x-axis baseline */}
-          <line x1="118" y1="136" x2="222" y2="136" stroke="#A9ADC6" strokeWidth="1" opacity="0.4" />
-        </g>
-      );
-
-    /* Ireland Accommodation: map pin + property cards */
-    case 'accommodation':
-      return (
-        <g>
-          {/* map background */}
-          <rect x="118" y="70" width="104" height="66" rx="6" fill="#12284B" />
-          {/* stylised paths */}
-          <path d="M130 110 q20 -24 40 -10 q20 14 42 -8" stroke="#3DDC97" strokeWidth="1.5" fill="none" opacity="0.5" />
-          <path d="M130 120 q24 -10 50 -4" stroke="#4CC9F0" strokeWidth="1" fill="none" opacity="0.4" />
-          {/* map pins */}
-          <circle cx="158" cy="98" r="5" fill="#E8467C" />
-          <line x1="158" y1="103" x2="158" y2="110" stroke="#E8467C" strokeWidth="1.5" />
-          <circle cx="181" cy="90" r="4" fill="#FFC93C" />
-          <line x1="181" y1="94" x2="181" y2="100" stroke="#FFC93C" strokeWidth="1.5" />
-          {/* property badge */}
-          <rect x="130" y="68" width="34" height="12" rx="3" fill="#3DDC97" />
-          <text x="147" y="77" textAnchor="middle" fill="#0B1026" style={{ font: '700 6px Nunito, sans-serif' }}>3 LISTINGS</text>
-        </g>
-      );
-
     default:
       return (
         <g>
-          <rect x="140" y="74" width="50" height="60" rx="4" fill="#F4F1EA" />
-          <rect x="146" y="82" width="24" height="5" rx="2.5" fill="#1B1F4B" />
-          <rect x="146" y="94" width="38" height="3" rx="1.5" fill="#A9ADC6" />
-          <rect x="146" y="101" width="30" height="3" rx="1.5" fill="#A9ADC6" />
-          <rect x="146" y="108" width="34" height="3" rx="1.5" fill="#A9ADC6" />
-          <rect x="164" y="118" width="20" height="7" rx="3.5" fill="#3DDC97" />
-          <circle cx="204" cy="86" r="10" fill="#FF7A3D" />
-          <path d="M199 86 l4 4 l7 -8" fill="none" stroke="#0B1026" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <Cloud x={170} y={150} s={1.6} />
+          <g className="anim-bob">
+            <rect x="124" y="64" width="92" height="58" rx="6" fill="#1B1F4B" stroke="#E9E6F5" strokeWidth="4" />
+            <rect x="112" y="124" width="116" height="8" rx="4" fill="#E9E6F5" />
+            <path d="M146 86 l-10 8 l10 8 M194 86 l10 8 l-10 8 M176 80 l-12 28" stroke={color} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
         </g>
       );
   }
@@ -207,30 +161,9 @@ export function ProjectArt({ art }) {
       <circle cx="80" cy="170" r="1.2" fill="#fff" opacity="0.5" />
       <Sparkle x={300} y={160} s={5} delay={0.5} />
       <Sparkle x={36} y={120} s={4} delay={1.3} />
-      {/* background planet */}
-      <Planet cx={292} cy={58} r={34} base={t.planet} shade={t.planetShade} light="#ffffff" />
-      {/* station module */}
+      <Planet cx={292} cy={44} r={26} base={t.planet} shade={t.planetShade} light="#ffffff" />
       <g className="module">
-        {/* solar wings */}
-        <rect x="34" y="88" width="66" height="34" rx="4" fill="#4CC9F0" />
-        <rect x="240" y="88" width="66" height="34" rx="4" fill="#4CC9F0" />
-        {[50, 66, 82].map((x) => <rect key={x} x={x} y="88" width="2" height="34" fill="#2A8DB5" />)}
-        {[256, 272, 288].map((x) => <rect key={x} x={x} y="88" width="2" height="34" fill="#2A8DB5" />)}
-        <rect x="98" y="101" width="14" height="8" fill="#A9ADC6" />
-        <rect x="228" y="101" width="14" height="8" fill="#A9ADC6" />
-        {/* body */}
-        <rect x="108" y="58" width="124" height="92" rx="26" fill="#E9E6F5" />
-        <rect x="170" y="58" width="62" height="92" rx="26" fill="#C5C1DE" />
-        <rect x="108" y="128" width="124" height="22" rx="11" fill="#C5C1DE" />
-        {/* window */}
-        <rect x="118" y="70" width="104" height="66" rx="12" fill="#1B1F4B" />
-        <ScreenArt art={art} />
-        {/* lights */}
-        <circle cx="122" cy="143" r="3" fill={t.glow} className="anim-blink" />
-        <circle cx="218" cy="143" r="3" fill="#3DDC97" className="anim-blink" style={{ animationDelay: '1.2s' }} />
-        {/* antenna */}
-        <rect x="168" y="38" width="3" height="20" fill="#A9ADC6" />
-        <circle cx="169.5" cy="36" r="4" fill={t.glow} />
+        <ProjectIcon art={art} color={t.glow} />
       </g>
     </svg>
   );
