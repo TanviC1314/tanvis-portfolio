@@ -36,11 +36,10 @@ export default function Hero() {
             </span>
           </p>
           <p className="hero__lead">
-            I&apos;m Tanvi — a Computer Science graduate with First Class Honours (1:1) from the
-            University of Galway, and the winning team lead at a national hackathon of 200+
-            participants. I build backend systems, full-stack applications and practical AI
-            tools, and I&apos;m looking for a team to bring that into — whether that&apos;s a
-            full-time role, a freelance project or a collaboration.
+            I&apos;m a University of Galway Computer Science graduate with First Class Honours
+            (1:1) and a national hackathon-winning team lead. I build backend systems, full-stack
+            applications and practical AI tools, and I&apos;m open to full-time roles, freelance
+            projects and collaborations.
           </p>
           <div className="hero__ctas">
             <a href="#work" className="btn btn--accent">
