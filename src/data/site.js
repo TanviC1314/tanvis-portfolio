@@ -81,13 +81,13 @@ export const projects = [
     id: 'accessable',
     title: 'AccessAble – Accessibility Reporting & Resolution Platform',
     description:
-      'Funded platform connecting the public with the organisations responsible for fixing accessibility barriers, with map-based reporting, a geospatial backend and an organisation dashboard for triaging and resolving issues. Currently in early development.',
+      'Platform connecting the public with the organisations responsible for fixing accessibility barriers, with map-based reporting, a geospatial backend and an organisation dashboard for triaging and resolving issues. Currently in early development.',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'PostGIS', 'MapLibre', 'Docker'],
     categories: ['Software', 'Web'],
     art: 'accessable',
     url: 'https://github.com/TanviC1314/AccessAble',
     demo: '',
-    achievement: 'Funded project',
+    achievement: 'In development',
   },
   {
     id: 'fintrack',
