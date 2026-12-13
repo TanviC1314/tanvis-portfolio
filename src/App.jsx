@@ -4,7 +4,7 @@ import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Work from './components/Work';
 import Experience from './components/Experience';
-import { About, Why, Process, Clients, Testimonials, FAQ } from './components/Sections';
+import { About, Why, Process, Clients, FAQ } from './components/Sections';
 import { Contact, Footer } from './components/Contact';
 import OrbitDivider from './components/OrbitDivider';
 import { Icon } from './components/Icons';
@@ -57,7 +57,6 @@ export default function App() {
         <Process />
         <Clients />
         <OrbitDivider flip color="#FFC93C" />
-        <Testimonials />
         <FAQ />
         <OrbitDivider color="#FF7A3D" />
         <Contact presetNeed={presetNeed} />

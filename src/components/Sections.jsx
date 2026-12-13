@@ -90,21 +90,21 @@ export function About() {
                 ))}
               </ul>
             </div>
-          </div>
-        </div>
 
-        <div className="highlights card reveal" style={{ '--delay': '220ms' }}>
-          <div className="highlights__col">
-            <p className="eyebrow">Certifications</p>
-            <ul>{certifications.map((c) => <li key={c}>{c}</li>)}</ul>
-          </div>
-          <div className="highlights__col">
-            <p className="eyebrow">Awards</p>
-            <ul>{awards.map((a) => <li key={a}>{a}</li>)}</ul>
-          </div>
-          <div className="highlights__col">
-            <p className="eyebrow">Publications</p>
-            <ul>{publications.map((p) => <li key={p}>{p}</li>)}</ul>
+            <div className="highlights card reveal" style={{ '--delay': '220ms' }}>
+              <div className="highlights__col">
+                <p className="eyebrow">Certifications</p>
+                <ul>{certifications.map((c) => <li key={c}>{c}</li>)}</ul>
+              </div>
+              <div className="highlights__col">
+                <p className="eyebrow">Awards</p>
+                <ul>{awards.map((a) => <li key={a}>{a}</li>)}</ul>
+              </div>
+              <div className="highlights__col">
+                <p className="eyebrow">Publications</p>
+                <ul>{publications.map((p) => <li key={p}>{p}</li>)}</ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -210,42 +210,6 @@ export function Clients() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── Testimonials (honest placeholders) ───────── */
-export function Testimonials() {
-  return (
-    <section className="section" aria-labelledby="testimonials-title">
-      <div className="container">
-        <header className="section-head reveal">
-          <p className="eyebrow">Testimonials</p>
-          <h2 id="testimonials-title" className="h2">Kind words, coming soon</h2>
-          <p className="lead">
-            I'm building my freelance client base. Rather than show made-up reviews, these spaces are
-            saved for real feedback from the people I work with.
-          </p>
-        </header>
-        <p className="swipe-hint" aria-hidden="true">
-          Swipe for more <Icon name="arrow" size={14} />
-        </p>
-        <ul className="testimonials">
-          {[0, 1, 2].map((i) => (
-            <li key={i} className="tcard card reveal" style={{ '--delay': `${i * 80}ms` }}>
-              <span className="tcard__badge">Placeholder</span>
-              <span className="tcard__quote" aria-hidden="true">&ldquo;</span>
-              <p className="tcard__text">Your testimonial could appear here.</p>
-              <p className="tcard__who">Future client · Your business</p>
-            </li>
-          ))}
-        </ul>
-        <p className="testimonials__cta">
-          <a href={`mailto:${site.email}?subject=${encodeURIComponent('Testimonial')}`} className="text-link">
-            Worked with me? Leave a testimonial <Icon name="arrow" size={16} />
-          </a>
-        </p>
       </div>
     </section>
   );

@@ -302,7 +302,7 @@ export const clients = [
   { icon: 'store',  title: 'Businesses',       text: 'Websites, internal tools and software that solves a real operational problem.' },
   { icon: 'rocket', title: 'Startups',          text: 'MVPs, product features and tools built to move fast and iterate.' },
   { icon: 'spark',  title: 'Entrepreneurs',     text: 'Turn a new idea into a working, demonstrable product.' },
-  { icon: 'cap',    title: 'Graduate Hirers',   text: 'Open to graduate and junior software engineering roles in Ireland.' },
+  { icon: 'cap',    title: 'Employers',         text: 'Open to graduate and junior software engineering roles in Ireland.' },
   { icon: 'laptop', title: 'Collaborators',     text: 'Open source contributions, side projects and technical collaborations.' },
   { icon: 'user',   title: 'Freelance Clients', text: 'Short-term freelance projects, automation scripts and technical consulting.' },
 ];

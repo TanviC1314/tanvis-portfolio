@@ -294,7 +294,7 @@ main, .footer { position: relative; z-index: 1; }
 .about__copy > p:not(.eyebrow):not(.about__big):not(.about__name) { color: var(--muted); }
 .about__where { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink) !important; }
 .about__where svg:first-child { color: var(--orange); }
-.about__lower { display: grid; gap: 22px; margin-top: clamp(36px, 5vw, 56px); }
+.about__lower { display: grid; gap: 22px; margin-top: clamp(36px, 5vw, 56px); align-items: start; }
 @media (min-width: 900px) { .about__lower { grid-template-columns: 1fr 1fr; } }
 .skills { padding: 26px; }
 .skills h3 { font-size: 22px; margin-bottom: 18px; }
@@ -723,19 +723,20 @@ main, .footer { position: relative; z-index: 1; }
 
 /* ═════════ About: compact highlights (certs / awards / publications) ═════════ */
 .highlights {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px; margin-top: 22px; padding: 24px 26px;
+  display: grid; grid-template-columns: 1fr;
+  gap: 18px; padding: 22px 24px;
 }
-.highlights__col .eyebrow { margin-bottom: 10px; }
-.highlights__col ul { display: grid; gap: 7px; }
+.highlights__col + .highlights__col { padding-top: 16px; border-top: 1px dashed var(--line); }
+.highlights__col .eyebrow { margin-bottom: 9px; }
+.highlights__col ul { display: grid; gap: 6px; }
 .highlights__col li {
-  position: relative; padding-left: 14px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2);
+  position: relative; padding-left: 14px; font-size: 13px; line-height: 1.4; color: var(--ink-2);
 }
 .highlights__col li::before {
   content: ''; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%;
   background: var(--accent-text);
 }
 @media (max-width: 680px) {
-  .highlights { padding: 18px; gap: 16px; margin-top: 14px; }
+  .highlights { padding: 18px; gap: 14px; }
   .highlights__col li { font-size: 13px; }
 }
