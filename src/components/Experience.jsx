@@ -24,29 +24,37 @@ export default function Experience() {
               <article className="journey__card card">
                 <header className="journey__head">
                   <div>
-                    <h3>{job.role}</h3>
                     <p className="journey__company">{job.company}</p>
+                    {job.location && (
+                      <p className="journey__loc">
+                        <Icon name="pin" size={15} /> {job.location}
+                      </p>
+                    )}
                   </div>
-                  <p className="journey__when">
-                    <span>{job.dates}</span>
-                    <span className="journey__dur">{job.duration}</span>
-                  </p>
                 </header>
-                {job.location && (
-                  <p className="journey__loc">
-                    <Icon name="pin" size={15} /> {job.location}
-                  </p>
-                )}
-                <ul className="journey__points">
-                  {job.points.map((p) => (
-                    <li key={p}>{p}</li>
+                <div className="journey__roles">
+                  {(job.roles || [job]).map((r) => (
+                    <div key={r.role} className="journey__role">
+                      <header className="journey__role-head">
+                        <h3>{r.role}</h3>
+                        <p className="journey__when">
+                          <span>{r.dates}</span>
+                          <span className="journey__dur">{r.duration}</span>
+                        </p>
+                      </header>
+                      <ul className="journey__points">
+                        {r.points.map((p) => (
+                          <li key={p}>{p}</li>
+                        ))}
+                      </ul>
+                      <ul className="journey__tags" aria-label="Skills used">
+                        {r.tags.map((t) => (
+                          <li key={t} className="tag">{t}</li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </ul>
-                <ul className="journey__tags" aria-label="Skills used">
-                  {job.tags.map((t) => (
-                    <li key={t} className="tag">{t}</li>
-                  ))}
-                </ul>
+                </div>
               </article>
             </li>
           ))}

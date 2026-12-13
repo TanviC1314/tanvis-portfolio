@@ -1,4 +1,4 @@
-import { achievements, clients, education, faqs, reasons, site, skillCategories, steps } from '../data/site';
+import { achievements, awards, certifications, clients, education, faqs, publications, reasons, site, skillCategories, steps } from '../data/site';
 import { EducationScene, IconPlanet, IrelandScene, StepArt } from '../scenes/MiscScenes';
 import { Icon, IrishFlag } from './Icons';
 
@@ -18,20 +18,13 @@ export function About() {
               <strong>Tanvi Chiman</strong>, Full-Stack Software Developer &amp; Data/AI Enthusiast
             </p>
             <p className="about__big">
-              I graduated with First Class Honours (1:1) in MSc Computer Science (Data Analytics)
-              from the University of Galway, with a background in Computer Engineering from the
-              University of Mumbai.
+              First Class Honours (1:1) in MSc Computer Science from University of Galway.
+              Backend-leaning full-stack engineer who ships real products, not just demos.
             </p>
             <p>
-              I enjoy software engineering, backend development, databases, data pipelines and
-              exploring how AI can solve practical problems. I have experience building full-stack
-              applications, REST APIs, ETL systems and agent-based AI platforms — across product
-              companies, internships and independent projects.
-            </p>
-            <p>
-              I am good at converting ideas and business requirements into useful software, working
-              in teams, communicating clearly and adapting quickly. I balance technical depth with
-              practical delivery.
+              Python, Java, React, data pipelines and practical AI — built across internships,
+              a hackathon win and independent projects. Fast learner, clear communicator, ready
+              to deliver from day one.
             </p>
             <p className="about__where">
               <Icon name="pin" size={18} /> Based in {site.location} <IrishFlag size={14} />
@@ -97,6 +90,21 @@ export function About() {
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+
+        <div className="highlights card reveal" style={{ '--delay': '220ms' }}>
+          <div className="highlights__col">
+            <p className="eyebrow">Certifications</p>
+            <ul>{certifications.map((c) => <li key={c}>{c}</li>)}</ul>
+          </div>
+          <div className="highlights__col">
+            <p className="eyebrow">Awards</p>
+            <ul>{awards.map((a) => <li key={a}>{a}</li>)}</ul>
+          </div>
+          <div className="highlights__col">
+            <p className="eyebrow">Publications</p>
+            <ul>{publications.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
         </div>
       </div>

@@ -144,18 +144,33 @@ export const experience = [
     tags: ['React', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
   },
   {
-    role: 'Backend Data Engineer Intern',
     company: 'Fabcare Enterprise',
-    dates: 'Jul 2023 – Dec 2023',
-    duration: '6 mos',
-    location: '',
+    location: 'India',
     color: '#2EC4B6',
-    points: [
-      'Built Python and SQL ETL pipelines for data processing and transformation',
-      'Managed database operations including data storage, retrieval and validation',
-      'Produced data reports and supported business intelligence workflows',
+    roles: [
+      {
+        role: 'Back End Developer',
+        dates: 'Jan 2024 – Jun 2024',
+        duration: '6 mos',
+        points: [
+          'Built and maintained backend services and APIs using Python',
+          'Wrote and optimised SQL queries for application data access',
+          'Fixed bugs and shipped feature improvements across the backend',
+        ],
+        tags: ['Python', 'SQL', 'Backend Development', 'REST APIs'],
+      },
+      {
+        role: 'Backend Data Engineer Intern',
+        dates: 'Jul 2023 – Dec 2023',
+        duration: '6 mos',
+        points: [
+          'Built Python and SQL ETL pipelines for data processing and transformation',
+          'Built Power BI dashboards and reports for business intelligence workflows',
+          'Managed database operations including data storage, retrieval and validation',
+        ],
+        tags: ['Python', 'SQL', 'ETL', 'Microsoft Power BI', 'Data Engineering'],
+      },
     ],
-    tags: ['Python', 'SQL', 'ETL', 'Data Pipelines', 'Data Engineering'],
   },
 ];
 
@@ -170,8 +185,32 @@ export const education = [
     degree: 'B.E. Computer Engineering',
     school: 'University of Mumbai',
     place: 'Mumbai, India',
-    status: 'GPA: 8.6/10 · Honours in AI/ML',
+    status: 'GPA: 8.6/10 · Additional Honours in AI & Machine Learning',
   },
+];
+
+export const certifications = [
+  'OCI AI Foundations',
+  'Oracle Autonomous Database Professional',
+  'Oracle Analytics Cloud 2025 Professional',
+  'GitHub Foundations',
+  'Microsoft — Generative AI & Agents in Azure',
+];
+
+export const awards = [
+  'Innovations 2025 Hackathon — Winner & Team Lead (200+ participants)',
+  'Techno-Gurupoornima — Project Competition Winner',
+  'Google Developer Student Clubs Hackathon — 3rd Rank',
+  'Paper Wings 2021 — Semi-finalist',
+  'Debate Club — Top positions in 5+ tournaments',
+];
+
+export const publications = [
+  'Detecting AI-Generated Content: A Multi-Layered Approach — IEEE Xplore',
+  'MP-KG-RAG: Multi-Perspective Knowledge Graph RAG — Research submission',
+  'Counter-Narrative Generation for Homophobic Hate Speech in Code-Mixed Hindi',
+  'Concerns with the Usage of ChatGPT in Academia and Medicine: A Viewpoint',
+  'Animal Road-Accident Prevention Dataset — Mendeley Data',
 ];
 
 export const achievements = [

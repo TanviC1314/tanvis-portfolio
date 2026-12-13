@@ -713,3 +713,29 @@ main, .footer { position: relative; z-index: 1; }
 .work__rotating { margin-top: 6px; min-height: 1.6em; font-family: var(--font-display); font-weight: 800; font-size: clamp(18px, 2.2vw, 24px); color: var(--sky); }
 
 .project__badge { font-size: 12px; padding: 5px 12px; }
+
+/* ═════════ Experience: multi-role companies ═════════ */
+.journey__roles { display: flex; flex-direction: column; gap: 18px; margin-top: 10px; }
+.journey__role { padding-top: 14px; border-top: 1px dashed var(--line); }
+.journey__role:first-child { padding-top: 0; border-top: 0; }
+.journey__role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+.journey__role-head h3 { font-size: 19px; }
+
+/* ═════════ About: compact highlights (certs / awards / publications) ═════════ */
+.highlights {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px; margin-top: 22px; padding: 24px 26px;
+}
+.highlights__col .eyebrow { margin-bottom: 10px; }
+.highlights__col ul { display: grid; gap: 7px; }
+.highlights__col li {
+  position: relative; padding-left: 14px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2);
+}
+.highlights__col li::before {
+  content: ''; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent-text);
+}
+@media (max-width: 680px) {
+  .highlights { padding: 18px; gap: 16px; margin-top: 14px; }
+  .highlights__col li { font-size: 13px; }
+}
