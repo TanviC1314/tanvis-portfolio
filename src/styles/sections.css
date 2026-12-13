@@ -217,10 +217,13 @@ main, .footer { position: relative; z-index: 1; }
 .projects { display: grid; gap: 22px; }
 @media (min-width: 820px) {
   .projects { grid-template-columns: 1fr 1fr; }
-  .project--featured { grid-column: 1 / -1; grid-template-columns: 1.2fr 1fr; }
-  .project--featured .project__art { aspect-ratio: auto; min-height: 320px; }
-  .project--featured .project__body { justify-content: center; padding: clamp(28px, 4vw, 44px); }
-  .project--featured h3 { font-size: clamp(28px, 3vw, 34px); }
+}
+@media (min-width: 1040px) {
+  .projects { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .project__body { padding: 18px 20px 20px; }
+  .project h3 { font-size: 19px; }
+  .project__desc { font-size: 14px; }
+  .project__tech { margin: 12px 0 14px; }
 }
 .project {
   display: grid; overflow: hidden;
@@ -708,3 +711,5 @@ main, .footer { position: relative; z-index: 1; }
 }
 
 .work__rotating { margin-top: 6px; min-height: 1.6em; font-family: var(--font-display); font-weight: 800; font-size: clamp(18px, 2.2vw, 24px); color: var(--sky); }
+
+.project__badge { font-size: 12px; padding: 5px 12px; }

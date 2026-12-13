@@ -26,7 +26,7 @@ export default function Work() {
         <header className="work__head reveal">
           <div className="section-head" style={{ marginBottom: 0 }}>
             <p className="eyebrow">Portfolio</p>
-            <h2 id="work-title" className="h2">A Few Demos</h2>
+            <h2 id="work-title" className="h2">A Few of My Best Projects</h2>
             <p className="work__rotating" aria-hidden="true">
               <span className={`hero__rotating-inner ${fade ? 'is-visible' : ''}`}>
                 {projects[nameIdx].title.split(' \u2013 ')[0]}
@@ -63,10 +63,10 @@ export default function Work() {
             {visible.map((p, i) => (
               <li
                 key={p.id}
-                className={`project card ${filter === 'All' && i === 0 ? 'project--featured' : ''}`}
+                className="project card"
                 style={{ '--i': i }}
               >
-                {filter === 'All' && i === 0 && p.achievement && (
+                {p.achievement && (
                   <div className="project__badge">
                     <Icon name="spark" size={14} /> {p.achievement}
                   </div>
@@ -122,9 +122,9 @@ export default function Work() {
         {/* More on GitHub */}
         <div className="github-cta card reveal">
           <div className="github-cta__copy">
-            <h3>Want to explore more of my work?</h3>
+            <h3>Want to view more?</h3>
             <p>
-              These are just a few of the things I&apos;ve built. Explore my GitHub for more
+              These are a few of my best projects. Connect with me on GitHub to see more
               projects, experiments and code.
             </p>
           </div>
@@ -134,7 +134,7 @@ export default function Work() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Explore More on GitHub <Icon name="arrowUpRight" />
+            Connect on GitHub <Icon name="arrowUpRight" />
           </a>
         </div>
       </div>
