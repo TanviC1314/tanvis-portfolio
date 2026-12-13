@@ -14,6 +14,8 @@ const projectTheme = {
   fintrack:      { planet: '#FFC93C', planetShade: '#B9861A', glow: '#FFC93C' },
   accommodation: { planet: '#3DDC97', planetShade: '#14613A', glow: '#3DDC97' },
   shiftsync:     { planet: '#9C93FF', planetShade: '#5048B8', glow: '#9C93FF' },
+  returnloop:    { planet: '#06D6A0', planetShade: '#0B7A5A', glow: '#06D6A0' },
+  accessable:    { planet: '#4C9AFF', planetShade: '#2456A6', glow: '#4C9AFF' },
 };
 
 function Cloud({ x, y, s = 1, fill = '#E9E6F5', shade = '#C5C1DE' }) {
@@ -164,6 +166,47 @@ function ProjectIcon({ art, color }) {
             <circle cx="222" cy="78" r="20" fill="#1B1F4B" stroke={color} strokeWidth="2.5" />
             <path d="M222 78 V66 M222 78 L231 83" stroke="#E9E6F5" strokeWidth="2.5" strokeLinecap="round" />
           </g>
+        </g>
+      );
+    case 'returnloop':
+      return (
+        <g>
+          <Cloud x={170} y={158} s={1.6} />
+          <g className="anim-bob">
+            <rect x="134" y="86" width="64" height="52" rx="6" fill="#C98B4A" />
+            <rect x="134" y="86" width="64" height="16" fill="#B67A3C" />
+            <path d="M152 86 V72 a14 14 0 0 1 28 0 V86" fill="none" stroke="#8A5A2B" strokeWidth="5" />
+          </g>
+          <g className="anim-spin" style={{ transformOrigin: '222px 70px' }}>
+            <circle cx="222" cy="70" r="22" fill="#1B1F4B" stroke={color} strokeWidth="2.5" />
+            <path
+              d="M213 62 a12 12 0 1 1 -3 9"
+              fill="none"
+              stroke={color}
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            <path d="M210 68 l0 -8 l8 2" fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+          <Sparkle x={126} y={70} s={5} color={color} />
+        </g>
+      );
+    case 'accessable':
+      return (
+        <g>
+          <Cloud x={170} y={160} s={1.6} />
+          <g className="anim-bob">
+            <rect x="118" y="96" width="104" height="48" rx="6" fill="#1B1F4B" stroke="#3A3F7A" strokeWidth="2" />
+            <path d="M126 112 h20 M126 122 h34 M126 132 h26 M168 112 h20 M168 122 h16" stroke="#5B6099" strokeWidth="3" strokeLinecap="round" />
+          </g>
+          <g className="anim-bob-slow">
+            <path
+              d="M214 58 c-14 0 -24 10 -24 23 0 16 24 37 24 37 s24 -21 24 -37 c0 -13 -10 -23 -24 -23 z"
+              fill={color}
+            />
+            <circle cx="214" cy="81" r="10" fill="#0B1026" />
+          </g>
+          <circle className="anim-pulse" cx="214" cy="120" r="5" fill={color} opacity="0.7" />
         </g>
       );
     default:

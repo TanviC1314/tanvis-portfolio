@@ -63,6 +63,31 @@ export const projects = [
     art: 'shiftsync',
     url: 'https://github.com/TanviC1314/ShiftSync',
     demo: '',
+    achievement: 'Funding in progress',
+  },
+  {
+    id: 'returnloop',
+    title: 'ReturnLoop – Returns & Resale Management Platform',
+    description:
+      'Fully funded platform for managing product returns, approvals and resale workflows for retail and e-commerce, with a separate AI service exploring automated condition assessment and restock/resale recommendations. Currently in development.',
+    tech: ['Java 21', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'Kafka', 'Python', 'FastAPI', 'Docker'],
+    categories: ['Software', 'Web'],
+    art: 'returnloop',
+    url: 'https://github.com/TanviC1314/ReturnLoop',
+    demo: '',
+    achievement: 'Fully funded',
+  },
+  {
+    id: 'accessable',
+    title: 'AccessAble – Accessibility Reporting & Resolution Platform',
+    description:
+      'Funded platform connecting the public with the organisations responsible for fixing accessibility barriers, with map-based reporting, a geospatial backend and an organisation dashboard for triaging and resolving issues. Currently in early development.',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'PostGIS', 'MapLibre', 'Docker'],
+    categories: ['Software', 'Web'],
+    art: 'accessable',
+    url: 'https://github.com/TanviC1314/AccessAble',
+    demo: '',
+    achievement: 'Funded project',
   },
   {
     id: 'fintrack',
