@@ -147,8 +147,9 @@ export function Contact({ presetNeed }) {
             <span>Let&apos;s build something together.</span>
           </h2>
           <p className="lead">
-            Whether it&apos;s a freelance project, a technical collaboration, a graduate/junior
-            role or just a conversation about technology &mdash; I&apos;d love to hear from you.
+            Whether you&apos;re hiring for a graduate or junior role, have a freelance project in
+            mind, or just want to talk technology and potential collaborations &mdash; I&apos;d
+            love to hear from you.
           </p>
 
           <dl className="contact__info">
@@ -189,8 +190,8 @@ export function Contact({ presetNeed }) {
           )}
 
           <ul className="contact__promises">
-            <li><Icon name="check" size={16} /> Freelance software development</li>
             <li><Icon name="check" size={16} /> Graduate &amp; junior full-time opportunities</li>
+            <li><Icon name="check" size={16} /> Freelance software development</li>
             <li><Icon name="check" size={16} /> Technical collaborations &amp; networking</li>
           </ul>
         </div>

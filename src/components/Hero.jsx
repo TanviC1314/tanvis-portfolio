@@ -24,7 +24,7 @@ export default function Hero() {
         <div className="hero__copy">
           <p className="status">
             <span className="status__dot" aria-hidden="true" />
-            Open to freelance projects, collaborations &amp; graduate/junior roles in Ireland
+            Open to full-time &amp; graduate roles, freelance projects and collaborations in Ireland
           </p>
           <h1 id="hero-title" className="hero__title">
             Building ideas into software that{' '}
@@ -36,9 +36,11 @@ export default function Hero() {
             </span>
           </p>
           <p className="hero__lead">
-            I&apos;m Tanvi, a Computer Science graduate with First Class Honours (1:1) from the
-            University of Galway. I enjoy turning ideas into practical applications, building
-            backend systems and exploring how technology and AI can solve real-world problems.
+            I&apos;m Tanvi — a Computer Science graduate with First Class Honours (1:1) from the
+            University of Galway, and the winning team lead at a national hackathon of 200+
+            participants. I build backend systems, full-stack applications and practical AI
+            tools, and I&apos;m looking for a team to bring that into — whether that&apos;s a
+            full-time role, a freelance project or a collaboration.
           </p>
           <div className="hero__ctas">
             <a href="#work" className="btn btn--accent">
