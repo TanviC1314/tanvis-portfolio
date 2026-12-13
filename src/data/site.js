@@ -54,6 +54,50 @@ export const projects = [
     featured: true,
   },
   {
+    id: 'shiftsync',
+    title: 'ShiftSync – Workforce Management Platform',
+    description:
+      'Multi-tenant workforce management system for shift-based businesses, with a staff PWA and an owner/manager dashboard sharing one API. JWT auth, role-based access and business-level data isolation are enforced server-side; scheduling and analytics are in active development.',
+    tech: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Docker'],
+    categories: ['Software', 'Web'],
+    art: 'shiftsync',
+    url: 'https://github.com/TanviC1314/ShiftSync',
+    demo: '',
+  },
+  {
+    id: 'fintrack',
+    title: 'FinTrack – Personal Finance & Transaction System',
+    description:
+      'Backend-focused finance system with accounts, budgets and atomic transfers between a user’s own accounts — row-locked and idempotency-keyed so a retried request can never move money twice. Backed by 544 automated tests and ~98% backend coverage, with a React dashboard on top.',
+    tech: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Flyway', 'React', 'TypeScript', 'Docker'],
+    categories: ['Software', 'Data'],
+    art: 'fintrack',
+    url: 'https://github.com/TanviC1314/fintrack-personal-finance-system',
+    demo: '',
+  },
+  {
+    id: 'accommodation',
+    title: 'HomeScope Ireland – Housing Crisis Intelligence Platform',
+    description:
+      'Data analytics platform that collects official Irish housing statistics (CSO, data.gov.ie), cleans and reconciles them against published totals, loads them into PostgreSQL and presents the evidence through an interactive Streamlit dashboard with a transparent policy scenario simulator.',
+    tech: ['Python', 'pandas', 'PostgreSQL', 'Streamlit', 'Plotly', 'pytest'],
+    categories: ['Data', 'Software'],
+    art: 'accommodation',
+    url: 'https://github.com/TanviC1314/HomeScope-Ireland',
+    demo: '',
+  },
+  {
+    id: 'inventory',
+    title: 'Inventory Management System',
+    description:
+      'Full-stack inventory and order management system for retailers and distributors, with product, dealer, order and payment CRUD, low-stock alerts, image uploads and an analytics dashboard with charts.',
+    tech: ['Node.js', 'Express', 'PostgreSQL', 'JWT', 'React', 'Vite', 'Tailwind CSS'],
+    categories: ['Software', 'Web'],
+    art: 'inventory',
+    url: 'https://github.com/TanviC1314/Inventory-Management-System',
+    demo: '',
+  },
+  {
     id: 'kgrag',
     title: 'MP-KG-RAG – Knowledge Graph RAG',
     description:
@@ -73,39 +117,6 @@ export const projects = [
     categories: ['Data', 'Software'],
     art: 'riskmonitor',
     url: 'https://github.com/TanviC1314/RiskMonitor',
-    demo: '',
-  },
-  {
-    id: 'fintrack',
-    title: 'FinTrack – Personal Finance Manager',
-    description:
-      'Full-stack financial management application for tracking income, expenses and budgets. Features transaction management, spending categorisation and financial analytics dashboards.',
-    tech: ['React', 'Node.js', 'Express', 'PostgreSQL'],
-    categories: ['Web', 'Software', 'Data'],
-    art: 'fintrack',
-    url: 'https://github.com/TanviC1314',
-    demo: '',
-  },
-  {
-    id: 'accommodation',
-    title: 'Ireland Accommodation Platform',
-    description:
-      'Web platform for searching and listing accommodation across Ireland. Features property listings, search and filtering, user authentication and booking inquiry workflows.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
-    categories: ['Web', 'Software'],
-    art: 'accommodation',
-    url: 'https://github.com/TanviC1314',
-    demo: '',
-  },
-  {
-    id: 'inventory',
-    title: 'Inventory Management System',
-    description:
-      'Product and inventory management application with CRUD operations, stock tracking, supplier management and reporting. Supports product categorisation and stock-level alerts.',
-    tech: ['Python', 'SQL', 'Flask', 'PostgreSQL'],
-    categories: ['Software', 'Data'],
-    art: 'inventory',
-    url: 'https://github.com/TanviC1314/Inventory-Management-System',
     demo: '',
   },
 ];

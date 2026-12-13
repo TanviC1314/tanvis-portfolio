@@ -13,6 +13,7 @@ const projectTheme = {
   riskmonitor:   { planet: '#E8467C', planetShade: '#9E2552', glow: '#E8467C' },
   fintrack:      { planet: '#FFC93C', planetShade: '#B9861A', glow: '#FFC93C' },
   accommodation: { planet: '#3DDC97', planetShade: '#14613A', glow: '#3DDC97' },
+  shiftsync:     { planet: '#9C93FF', planetShade: '#5048B8', glow: '#9C93FF' },
 };
 
 function Cloud({ x, y, s = 1, fill = '#E9E6F5', shade = '#C5C1DE' }) {
@@ -132,6 +133,36 @@ function ProjectIcon({ art, color }) {
             <rect x="158" y="68" width="18" height="6" rx="2" fill="#F4F1EA" opacity="0.8" />
             <circle cx="224" cy="62" r="18" fill={color} />
             <path d="M215 62 l7 7 l12 -14" fill="none" stroke="#0B1026" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        </g>
+      );
+    case 'shiftsync':
+      return (
+        <g>
+          <Cloud x={170} y={158} s={1.6} />
+          <g className="anim-bob">
+            <rect x="126" y="56" width="88" height="76" rx="8" fill="#F4F1EA" />
+            <rect x="140" y="48" width="8" height="16" rx="4" fill="#A9ADC6" />
+            <rect x="192" y="48" width="8" height="16" rx="4" fill="#A9ADC6" />
+            <rect x="126" y="70" width="88" height="10" fill={color} />
+            {[0, 1, 2].map((r) =>
+              [0, 1, 2, 3].map((c) => (
+                <rect
+                  key={`${r}-${c}`}
+                  x={134 + c * 19}
+                  y={90 + r * 14}
+                  width="13"
+                  height="9"
+                  rx="2"
+                  fill={(r + c) % 3 === 0 ? color : '#C5C1DE'}
+                  opacity={(r + c) % 3 === 0 ? 0.95 : 0.55}
+                />
+              ))
+            )}
+          </g>
+          <g className="anim-bob-slow">
+            <circle cx="222" cy="78" r="20" fill="#1B1F4B" stroke={color} strokeWidth="2.5" />
+            <path d="M222 78 V66 M222 78 L231 83" stroke="#E9E6F5" strokeWidth="2.5" strokeLinecap="round" />
           </g>
         </g>
       );
